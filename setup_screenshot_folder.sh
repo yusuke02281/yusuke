@@ -3,7 +3,7 @@
 
 set -e
 
-DEFAULT_FOLDER="$HOME/Screenshots"
+DEFAULT_FOLDER="$HOME/Desktop/スクショ"
 
 TARGET_FOLDER="${1:-$DEFAULT_FOLDER}"
 
