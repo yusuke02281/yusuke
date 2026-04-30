@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pattern B｜親しみやすい地元の専門家 - Oz Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --main: #2E7D5E;
+      --sub: #4CAF80;
+      --accent: #FF6B35;
+      --bg: #FFFFFF;
+      --bg2: #F0F7F4;
+      --text: #2C2C2C;
+      --gray: #888888;
+      --border: #E0EDE8;
+    }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--bg);
+      border-bottom: 2px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--main);
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+    .hamburger {
+      width: 28px;
+      height: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+    }
+    .hamburger span { display: block; height: 2px; background: var(--main); border-radius: 2px; }
+
+    /* ===== FV ===== */
+    .fv {
+      background: var(--bg);
+      padding: 48px 24px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .fv-circle-1 {
+      position: absolute;
+      top: -80px; left: -80px;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: var(--bg2);
+      z-index: 0;
+    }
+    .fv-circle-2 {
+      position: absolute;
+      bottom: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border-radius: 50%;
+      background: rgba(255, 107, 53, 0.08);
+      z-index: 0;
+    }
+    .fv-content { position: relative; z-index: 1; }
+    .fv-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--main);
+      margin-bottom: 24px;
+    }
+    .fv-eyebrow::before { content: '🌿'; font-size: 14px; }
+    .fv h1 {
+      font-size: 32px;
+      font-weight: 900;
+      line-height: 1.45;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .fv h1 .highlight {
+      position: relative;
+      display: inline-block;
+    }
+    .fv h1 .highlight::after {
+      content: '';
+      position: absolute;
+      bottom: 2px; left: 0;
+      width: 100%; height: 8px;
+      background: rgba(255, 107, 53, 0.25);
+      z-index: -1;
+      border-radius: 2px;
+    }
+    .fv-sub {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 32px;
+      line-height: 1.9;
+    }
+    .fv-sub strong { color: var(--main); font-weight: 700; }
+    .btn-primary {
+      display: block;
+      background: var(--accent);
+      color: #fff;
+      text-align: center;
+      padding: 18px 24px;
+      border-radius: 50px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 20px rgba(255, 107, 53, 0.35);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(255,107,53,0.4); }
+    .btn-badges {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .badge {
+      font-size: 12px;
+      color: var(--main);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 500;
+    }
+    .badge::before { content: '✓'; font-weight: 700; }
+
+    /* ===== STATS ===== */
+    .stats {
+      background: var(--main);
+      padding: 28px 24px;
+      display: flex;
+      gap: 0;
+    }
+    .stat {
+      flex: 1;
+      text-align: center;
+      color: #fff;
+      padding: 0 8px;
+      border-right: 1px solid rgba(255,255,255,0.2);
+    }
+    .stat:last-child { border-right: none; }
+    .stat-num { font-size: 24px; font-weight: 900; display: block; }
+    .stat-num .arrow { color: var(--sub); }
+    .stat-label { font-size: 11px; opacity: 0.75; margin-top: 4px; display: block; }
+
+    /* ===== PAIN ===== */
+    .pain { background: var(--bg2); padding: 56px 24px; }
+    .section-tag {
+      display: inline-block;
+      background: var(--main);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      margin-bottom: 12px;
+      letter-spacing: 0.08em;
+    }
+    .section-title {
+      font-size: 24px;
+      font-weight: 900;
+      line-height: 1.45;
+      margin-bottom: 28px;
+      color: var(--text);
+    }
+    .bubble-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .bubble {
+      background: var(--bg);
+      border-radius: 18px 18px 18px 4px;
+      padding: 14px 18px;
+      font-size: 14px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      border-left: 3px solid var(--sub);
+      position: relative;
+    }
+    .bubble::before {
+      content: attr(data-num);
+      display: inline-block;
+      background: var(--sub);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      width: 22px; height: 22px;
+      border-radius: 50%;
+      text-align: center;
+      line-height: 22px;
+      margin-right: 10px;
+    }
+
+    /* ===== SOLUTION ===== */
+    .solution { background: var(--bg); padding: 56px 24px; }
+    .solution-intro {
+      background: linear-gradient(135deg, var(--main) 0%, #1a5c43 100%);
+      border-radius: 16px;
+      padding: 28px 24px;
+      margin-bottom: 28px;
+      color: #fff;
+    }
+    .solution-intro h3 {
+      font-size: 20px;
+      font-weight: 900;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .solution-intro h3 span { color: var(--sub); }
+    .solution-intro p { font-size: 14px; opacity: 0.9; line-height: 1.8; }
+    .merit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .merit {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      padding: 18px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--bg);
+      transition: border-color 0.2s;
+    }
+    .merit:hover { border-color: var(--sub); }
+    .merit-icon {
+      width: 44px; height: 44px;
+      border-radius: 10px;
+      background: var(--bg2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .merit h4 { font-size: 15px; font-weight: 700; color: var(--main); margin-bottom: 4px; }
+    .merit p { font-size: 13px; color: var(--gray); }
+
+    /* ===== RESULTS ===== */
+    .results { background: var(--bg2); padding: 56px 24px; }
+    .result-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .result-item {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    }
+    .result-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--gray);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .result-title::before {
+      content: '';
+      display: block;
+      width: 4px; height: 16px;
+      background: var(--main);
+      border-radius: 2px;
+    }
+    .ba-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ba-box {
+      flex: 1;
+      text-align: center;
+      padding: 12px 8px;
+      border-radius: 10px;
+    }
+    .ba-before { background: #fff5f5; }
+    .ba-after { background: #f0faf5; }
+    .ba-val {
+      font-size: 26px;
+      font-weight: 900;
+      display: block;
+    }
+    .ba-before .ba-val { color: #e53e3e; }
+    .ba-after .ba-val { color: var(--main); }
+    .ba-unit { font-size: 13px; font-weight: 700; }
+    .ba-lbl { font-size: 11px; color: var(--gray); margin-top: 2px; display: block; }
+    .ba-arrow { font-size: 22px; color: var(--accent); font-weight: 900; }
+
+    /* ===== SERVICES ===== */
+    .services { background: var(--bg); padding: 56px 24px; }
+    .service-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .service-item {
+      border-radius: 14px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+    }
+    .service-head {
+      background: var(--main);
+      color: #fff;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .service-head h3 { font-size: 17px; font-weight: 700; }
+    .service-head .price { font-size: 15px; font-weight: 900; }
+    .service-body {
+      padding: 16px 20px;
+    }
+    .service-body p { font-size: 13px; color: var(--gray); line-height: 1.8; }
+
+    /* ===== CTA ===== */
+    .cta {
+      background: var(--bg2);
+      padding: 56px 24px;
+      text-align: center;
+    }
+    .cta-card {
+      background: var(--bg);
+      border-radius: 20px;
+      padding: 32px 24px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+    .cta-card .section-title { margin-bottom: 12px; }
+    .cta-card p {
+      font-size: 14px;
+      color: var(--gray);
+      margin-bottom: 28px;
+      line-height: 1.9;
+    }
+    .cta-card .btn-primary { max-width: 320px; margin: 0 auto 14px; }
+    .cta-note { font-size: 12px; color: var(--gray); }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--main);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+    }
+
+    /* ===== PC ===== */
+    @media (min-width: 768px) {
+      .fv { display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 80px 48px; gap: 48px; }
+      .fv h1 { font-size: 40px; }
+      .stats { justify-content: center; gap: 0; }
+      .stat { max-width: 200px; }
+      .bubble-list { display: grid; grid-template-columns: 1fr 1fr; }
+      .merit-list { display: grid; grid-template-columns: 1fr 1fr; }
+      .result-grid { flex-direction: row; }
+      .result-item { flex: 1; }
+      .service-list { flex-direction: row; }
+      .service-item { flex: 1; }
+      .section-title { font-size: 30px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Oz<span>.</span>Digital</div>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </header>
+
+  <!-- FV -->
+  <section class="fv">
+    <div class="fv-circle-1"></div>
+    <div class="fv-circle-2"></div>
+    <div class="fv-content">
+      <div class="fv-eyebrow">社労士事務所の業務効率化</div>
+      <h1>社労士事務所の<br><span class="highlight">「めんどくさい」</span>を<br>全部引き受けます</h1>
+      <p class="fv-sub">
+        <strong>売り込みなし。必要なものだけ。</strong><br>
+        利害関係のないIT専門家が、<br>
+        本当に使えるものだけをご提案します。
+      </p>
+      <a href="#cta" class="btn-primary">30分・無料・売込みなしで相談する</a>
+      <div class="btn-badges">
+        <span class="badge">売り込みなし</span>
+        <span class="badge">オンライン対応</span>
+        <span class="badge">即日回答</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-num">3h<span class="arrow">→</span>5分</span>
+      <span class="stat-label">賃金台帳の抽出</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">年<span class="arrow">70</span>万</span>
+      <span class="stat-label">固定費削減実績</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">月<span class="arrow">20h</span></span>
+      <span class="stat-label">工数削減目安</span>
+    </div>
+  </div>
+
+  <!-- PAIN -->
+  <section class="pain">
+    <div class="section-tag">こんなお悩みありませんか？</div>
+    <h2 class="section-title">あなたの事務所、<br>こうなっていませんか？</h2>
+    <div class="bubble-list">
+      <div class="bubble" data-num="1">「今日中に給与計算して」という無茶振りが頻発する</div>
+      <div class="bubble" data-num="2">紙の書類チェックに何時間もかかっている</div>
+      <div class="bubble" data-num="3">紹介で入れたITツール、使ってないのに毎月払ってる</div>
+      <div class="bubble" data-num="4">IT業者に相談したいが、また売り込まれそうで怖い</div>
+      <div class="bubble" data-num="5">仕事は増えているのに、手が全く回らない</div>
+      <div class="bubble" data-num="6">解約したいけど、紹介してくれた人に申し訳ない</div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section class="solution">
+    <div class="section-tag">Oz Digitalの特徴</div>
+    <h2 class="section-title">「売らない」IT支援を<br>します</h2>
+    <div class="solution-intro">
+      <h3>私たちは<span>特定ツールの代理店ではありません</span></h3>
+      <p>だから「本当に必要なもの」だけをフラットにご提案できます。お客様の利益が、そのまま私たちの評価につながります。</p>
+    </div>
+    <div class="merit-list">
+      <div class="merit">
+        <div class="merit-icon">🔍</div>
+        <div>
+          <h4>使えないツールは解約提案</h4>
+          <p>月3万の無駄コストを削減。本当に使えるものへシフト。</p>
+        </div>
+      </div>
+      <div class="merit">
+        <div class="merit-icon">⚡</div>
+        <div>
+          <h4>効く自動化だけ導入</h4>
+          <p>給与計算3時間→5分。実務で効果がある改善のみ提案。</p>
+        </div>
+      </div>
+      <div class="merit">
+        <div class="merit-icon">🤝</div>
+        <div>
+          <h4>使いこなせるまで伴走</h4>
+          <p>「導入して終わり」ではなく、使えるまでサポートします。</p>
+        </div>
+      </div>
+      <div class="merit">
+        <div class="merit-icon">😌</div>
+        <div>
+          <h4>めんどくさいを全部引き受け</h4>
+          <p>解約手続き・切り替え・紹介者への説明もサポートします。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="results">
+    <div class="section-tag">実績</div>
+    <h2 class="section-title">実際のご支援例</h2>
+    <div class="result-grid">
+      <div class="result-item">
+        <div class="result-title">賃金台帳の条件抽出</div>
+        <div class="ba-row">
+          <div class="ba-box ba-before"><span class="ba-val">3<span class="ba-unit">時間</span></span><span class="ba-lbl">BEFORE</span></div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-box ba-after"><span class="ba-val">5<span class="ba-unit">分</span></span><span class="ba-lbl">AFTER</span></div>
+        </div>
+      </div>
+      <div class="result-item">
+        <div class="result-title">給与計算の突合チェック</div>
+        <div class="ba-row">
+          <div class="ba-box ba-before"><span class="ba-val">2<span class="ba-unit">時間</span></span><span class="ba-lbl">BEFORE</span></div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-box ba-after"><span class="ba-val">10<span class="ba-unit">分</span></span><span class="ba-lbl">AFTER</span></div>
+        </div>
+      </div>
+      <div class="result-item">
+        <div class="result-title">年間固定費削減</div>
+        <div class="ba-row">
+          <div class="ba-box ba-before"><span class="ba-val">120<span class="ba-unit">万</span></span><span class="ba-lbl">BEFORE</span></div>
+          <div class="ba-arrow">→</div>
+          <div class="ba-box ba-after"><span class="ba-val">50<span class="ba-unit">万</span></span><span class="ba-lbl">AFTER</span></div>
+        </div>
+      </div>
+    </div>
+    <p style="font-size:12px;color:#aaa;margin-top:16px;text-align:center;">※守秘義務により詳細は非公開</p>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services">
+    <div class="section-tag">サービス</div>
+    <h2 class="section-title">サービスメニュー</h2>
+    <div class="service-list">
+      <div class="service-item">
+        <div class="service-head">
+          <h3>業務フロー診断</h3>
+          <span class="price">50,000円</span>
+        </div>
+        <div class="service-body">
+          <p>実際の業務を見せていただき、AI・自動化で効率化できるポイントを診断。削減可能な工数を可視化します。</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-head">
+          <h3>AI活用サポート顧問</h3>
+          <span class="price">月30,000円〜</span>
+        </div>
+        <div class="service-body">
+          <p>月1回ミーティング＋日常チャット相談対応。今の月3万のAIをYusukeに切り替えるだけでOK。</p>
+        </div>
+      </div>
+      <div class="service-item">
+        <div class="service-head">
+          <h3>特定業務の自動化</h3>
+          <span class="price">30,000円〜/件</span>
+        </div>
+        <div class="service-body">
+          <p>給与計算チェック・賃金台帳抽出などの定型業務をAIで自動化。一件ずつご相談ください。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" id="cta">
+    <div class="cta-card">
+      <div class="section-tag">まずはここから</div>
+      <h2 class="section-title">無料の業務フロー診断を<br>受けてみる</h2>
+      <p>
+        オンラインで30分、現状をお聞きします。<br>
+        「何から始めていいかわからない」でも大丈夫。<br>
+        <strong>売り込みは一切ありません。</strong>
+      </p>
+      <a href="#" class="btn-primary">無料診断に申し込む（30分）</a>
+      <p class="cta-note">お申し込み後、1営業日以内にご連絡します</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Oz Digital. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

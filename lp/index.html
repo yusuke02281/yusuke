@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LPデザイン比較｜Oz Digital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: #0f0f14;
+      color: #fff;
+      min-height: 100vh;
+    }
+    header {
+      padding: 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      text-align: center;
+    }
+    header h1 { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+    header p { font-size: 13px; color: rgba(255,255,255,0.5); }
+
+    .patterns {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .pattern-block {
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 32px 24px;
+    }
+
+    .pattern-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      gap: 12px;
+    }
+    .pattern-info {}
+    .pattern-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: rgba(255,255,255,0.4);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .pattern-name {
+      font-size: 22px;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+    .pattern-block:nth-child(1) .pattern-name { color: #E8A020; }
+    .pattern-block:nth-child(2) .pattern-name { color: #4CAF80; }
+    .pattern-block:nth-child(3) .pattern-name { color: #E94560; }
+    .pattern-desc {
+      font-size: 13px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.7;
+    }
+    .open-btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .pattern-block:nth-child(1) .open-btn { background: #E8A020; color: #1E3A5F; }
+    .pattern-block:nth-child(2) .open-btn { background: #4CAF80; color: #fff; }
+    .pattern-block:nth-child(3) .open-btn { background: #E94560; color: #fff; }
+
+    /* Colors preview */
+    .color-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .color-chip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 20px;
+      padding: 4px 10px 4px 6px;
+    }
+    .chip-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .chip-label { font-size: 11px; color: rgba(255,255,255,0.6); }
+
+    /* Tags */
+    .tag-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 4px;
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Preview iframe */
+    .preview-wrap {
+      margin-top: 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: #fff;
+      position: relative;
+    }
+    .preview-label {
+      position: absolute;
+      top: 10px; left: 10px;
+      background: rgba(0,0,0,0.7);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 4px;
+      z-index: 10;
+      letter-spacing: 0.05em;
+    }
+    iframe {
+      width: 375px;
+      height: 600px;
+      border: none;
+      display: block;
+      transform-origin: top left;
+    }
+    .iframe-outer {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* PDM recommend */
+    .recommend {
+      margin: 32px 24px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    .recommend h2 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .recommend h2::before {
+      content: '🎯';
+    }
+    .recommend p {
+      font-size: 13px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+    }
+    .recommend strong { color: #E8A020; }
+
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.3);
+    }
+
+    @media (min-width: 640px) {
+      .patterns { flex-direction: row; align-items: stretch; }
+      .pattern-block {
+        flex: 1;
+        border-bottom: none;
+        border-right: 1px solid rgba(255,255,255,0.08);
+        padding: 32px 24px;
+      }
+      .pattern-block:last-child { border-right: none; }
+      .pattern-header { flex-direction: column; }
+      .open-btn { display: block; text-align: center; margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>LP デザイン比較</h1>
+    <p>Oz Digital｜3パターンのデザイン案</p>
+  </header>
+
+  <div class="patterns">
+
+    <!-- PATTERN A -->
+    <div class="pattern-block">
+      <div class="pattern-header">
+        <div class="pattern-info">
+          <div class="pattern-label">Pattern A</div>
+          <div class="pattern-name">誠実な専門家</div>
+          <div class="pattern-desc">紺×黄で「信頼感と権威」。士業向けに馴染みやすく、安心感を最優先。</div>
+        </div>
+        <a href="pattern-a.html" class="open-btn" target="_blank">開いて確認 →</a>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="chip-dot" style="background:#1E3A5F"></div><span class="chip-label">#1E3A5F</span></div>
+        <div class="color-chip"><div class="chip-dot" style="background:#2E6DA4"></div><span class="chip-label">#2E6DA4</span></div>
+        <div class="color-chip"><div class="chip-dot" style="background:#E8A020"></div><span class="chip-label">#E8A020</span></div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">信頼感</span>
+        <span class="tag">士業ライク</span>
+        <span class="tag">セリフ体</span>
+        <span class="tag">紺×黄</span>
+      </div>
+      <div class="preview-wrap">
+        <div class="iframe-outer">
+          <div class="preview-label">SP プレビュー (375px)</div>
+          <iframe src="pattern-a.html" scrolling="yes" title="Pattern A preview"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATTERN B -->
+    <div class="pattern-block">
+      <div class="pattern-header">
+        <div class="pattern-info">
+          <div class="pattern-label">Pattern B</div>
+          <div class="pattern-name">親しみやすい専門家</div>
+          <div class="pattern-desc">グリーン×オレンジで「安心・温かみ」。怖くない、話しかけやすい印象。</div>
+        </div>
+        <a href="pattern-b.html" class="open-btn" target="_blank">開いて確認 →</a>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="chip-dot" style="background:#2E7D5E"></div><span class="chip-label">#2E7D5E</span></div>
+        <div class="color-chip"><div class="chip-dot" style="background:#4CAF80"></div><span class="chip-label">#4CAF80</span></div>
+        <div class="color-chip"><div class="chip-dot" style="background:#FF6B35"></div><span class="chip-label">#FF6B35</span></div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">親しみやすさ</span>
+        <span class="tag">安心感</span>
+        <span class="tag">ゴシック体</span>
+        <span class="tag">緑×橙</span>
+      </div>
+      <div class="preview-wrap">
+        <div class="iframe-outer">
+          <div class="preview-label">SP プレビュー (375px)</div>
+          <iframe src="pattern-b.html" scrolling="yes" title="Pattern B preview"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- PATTERN C -->
+    <div class="pattern-block">
+      <div class="pattern-header">
+        <div class="pattern-info">
+          <div class="pattern-label">Pattern C</div>
+          <div class="pattern-name">モダン・データドリブン</div>
+          <div class="pattern-desc">ダークネイビー×レッドで「先進性・実績」。数字・Before/Afterで訴求。</div>
+        </div>
+        <a href="pattern-c.html" class="open-btn" target="_blank">開いて確認 →</a>
+      </div>
+      <div class="color-row">
+        <div class="color-chip"><div class="chip-dot" style="background:#1A1A2E"></div><span class="chip-label">#1A1A2E</span></div>
+        <div class="color-chip"><div class="chip-dot" style="background:#0F3460"></div><span class="chip-label">#0F3460</span></div>
+        <div class="color-chip"><div class="chip-dot" style="background:#E94560"></div><span class="chip-label">#E94560</span></div>
+      </div>
+      <div class="tag-row">
+        <span class="tag">先進性</span>
+        <span class="tag">数字訴求</span>
+        <span class="tag">Oswald体</span>
+        <span class="tag">ダーク×赤</span>
+      </div>
+      <div class="preview-wrap">
+        <div class="iframe-outer">
+          <div class="preview-label">SP プレビュー (375px)</div>
+          <iframe src="pattern-c.html" scrolling="yes" title="Pattern C preview"></iframe>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- PDM RECOMMEND -->
+  <div class="recommend">
+    <h2>PDMからの推奨</h2>
+    <p>
+      ターゲット（40〜60代・アナログ思考・紹介文化）を考えると、<br>
+      <strong>Pattern A または B を推奨します。</strong><br><br>
+      Pattern A は「士業らしい信頼感」で第一印象の抵抗感が最も少ない。<br>
+      Pattern B は「怖くない・話しかけやすい」で初回接触・相談獲得に強い。<br>
+      Pattern C はモダンで魅力的ですが、ターゲット層には少し先進的すぎる可能性あり。<br><br>
+      「A と B を混ぜる」「色だけ変えたい」なども対応できます。気になる点を教えてください。
+    </p>
+  </div>
+
+  <footer>
+    <p>© 2025 Oz Digital LP Design Mockups</p>
+  </footer>
+
+</body>
+</html>
