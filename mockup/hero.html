@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oz Digital — 企業のWeb案件を、ディレクション一本で。</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --primary: #2F5B8C;
+    --primary-light: #5BA4E6;
+    --primary-deep: #234770;
+    --accent: #FF8A00;
+    --accent-deep: #E67A00;
+    --text: #1f2937;
+    --text-sub: #4b5563;
+    --text-mute: #6b7280;
+    --bg: #FFFFFF;
+    --bg-soft: #F7FAFC;
+    --bg-blue: #EEF4FB;
+    --border: #E5E7EB;
+    --shadow-card: 0 8px 24px rgba(47, 91, 140, 0.08);
+    --shadow-card-hover: 0 16px 40px rgba(47, 91, 140, 0.14);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif;
+    color: var(--text);
+    background: var(--bg);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .en { font-family: 'Outfit', sans-serif; }
+
+  /* ===== Header ===== */
+  .header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    z-index: 100;
+    transition: box-shadow .25s ease, background .25s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .header.scrolled {
+    box-shadow: 0 4px 20px rgba(47, 91, 140, 0.06);
+    border-bottom-color: var(--border);
+  }
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 18px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+    font-size: 18px;
+    color: var(--primary-deep);
+    letter-spacing: 0.02em;
+  }
+  .logo svg { display: block; }
+  .nav {
+    display: flex; align-items: center; gap: 36px;
+  }
+  .nav a.nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-sub);
+    transition: color .15s ease;
+    position: relative;
+  }
+  .nav a.nav-link:hover { color: var(--primary); }
+  .nav a.nav-link::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0; bottom: -6px;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transition: transform .2s ease;
+    transform-origin: left;
+  }
+  .nav a.nav-link:hover::after { transform: scaleX(1); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border: none;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+    padding: 11px 24px;
+    font-size: 14px;
+    box-shadow: 0 4px 14px rgba(255, 138, 0, 0.28);
+  }
+  .btn-primary:hover {
+    background: var(--accent-deep);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(255, 138, 0, 0.34);
+  }
+  .btn-primary.lg { padding: 17px 36px; font-size: 16px; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--primary-deep);
+    padding: 16px 32px;
+    font-size: 16px;
+    border: 1.5px solid var(--border);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 700;
+  }
+  .btn-ghost:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+    transform: translateY(-1px);
+  }
+  .btn-ghost .arrow { transition: transform .2s ease; }
+  .btn-ghost:hover .arrow { transform: translateX(3px); }
+
+  /* ===== Hero ===== */
+  .hero {
+    position: relative;
+    padding: 180px 24px 120px;
+    background:
+      linear-gradient(180deg, #FFFFFF 0%, #F4F9FE 60%, #EEF4FB 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    /* faint grid pattern */
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(47, 91, 140, 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(47, 91, 140, 0.05) 1px, transparent 1px);
+    background-size: 56px 56px;
+    background-position: -1px -1px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%);
+    pointer-events: none;
+  }
+  .hero::after {
+    /* soft blue blob */
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    background: radial-gradient(circle, rgba(91, 164, 230, 0.18), transparent 65%);
+    pointer-events: none;
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1140px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    color: var(--primary);
+    text-transform: uppercase;
+    padding: 8px 16px;
+    background: rgba(91, 164, 230, 0.12);
+    border-radius: 999px;
+    margin-bottom: 28px;
+  }
+  .eyebrow .dot {
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(255, 138, 0, 0.16);
+  }
+
+  h1.hero-title {
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-weight: 900;
+    font-size: 52px;
+    line-height: 1.35;
+    letter-spacing: 0.01em;
+    color: var(--primary-deep);
+    margin-bottom: 28px;
+  }
+  h1.hero-title .accent-bar {
+    display: inline-block;
+    background: linear-gradient(120deg, transparent 0%, transparent 60%, rgba(255, 138, 0, 0.22) 60%, rgba(255, 138, 0, 0.22) 100%);
+    padding: 0 4px;
+  }
+  .hero-sub {
+    font-size: 16px;
+    color: var(--text-sub);
+    line-height: 1.95;
+    margin-bottom: 44px;
+    max-width: 540px;
+  }
+  .hero-ctas {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .hero-meta {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    margin-top: 56px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .hero-meta-item {
+    display: flex;
+    flex-direction: column;
+  }
+  .hero-meta-item .num {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--primary);
+    line-height: 1;
+  }
+  .hero-meta-item .label {
+    font-size: 12px;
+    color: var(--text-mute);
+    margin-top: 6px;
+    letter-spacing: 0.04em;
+  }
+  .hero-meta .divider {
+    width: 1px; height: 36px;
+    background: var(--border);
+  }
+
+  /* ===== Hero visual (industry icons) ===== */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1 / 1.05;
+    max-width: 480px;
+    margin-left: auto;
+  }
+  .industries-label {
+    position: absolute;
+    top: 0; left: 0;
+    font-family: 'Outfit', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--text-mute);
+    text-transform: uppercase;
+    z-index: 3;
+  }
+  .industries-label::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 1px;
+    background: var(--text-mute);
+    vertical-align: middle;
+    margin-right: 10px;
+  }
+
+  .icon-card {
+    position: absolute;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    box-shadow: var(--shadow-card);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    transition: transform .35s ease, box-shadow .35s ease;
+  }
+  .icon-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-card-hover);
+  }
+  .icon-card .icon-wrap {
+    width: 48px; height: 48px;
+    border-radius: 10px;
+    background: var(--bg-blue);
+    display: grid;
+    place-items: center;
+    color: var(--primary);
+  }
+  .icon-card .industry-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--primary-deep);
+    line-height: 1.4;
+  }
+  .icon-card .industry-tag {
+    font-family: 'Outfit', sans-serif;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    color: var(--text-mute);
+    text-transform: uppercase;
+  }
+
+  /* card placement */
+  .card-1 {
+    top: 40px; left: 0;
+    width: 200px;
+  }
+  .card-2 {
+    top: 180px; right: 0;
+    width: 210px;
+  }
+  .card-2 .icon-wrap { background: rgba(255, 138, 0, 0.10); color: var(--accent); }
+  .card-3 {
+    bottom: 30px; left: 60px;
+    width: 200px;
+  }
+
+  /* decorative connectors */
+  .hero-visual::before {
+    content: '';
+    position: absolute;
+    width: 90%; height: 90%;
+    border-radius: 50%;
+    border: 1px dashed rgba(47, 91, 140, 0.18);
+    top: 5%; left: 5%;
+    animation: spin 60s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* tiny floating dots */
+  .float-dot {
+    position: absolute;
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    box-shadow: 0 0 0 6px rgba(255, 138, 0, 0.15);
+  }
+  .float-dot.d1 { top: 15%; right: 8%; }
+  .float-dot.d2 { bottom: 18%; right: 32%; background: var(--primary-light); box-shadow: 0 0 0 6px rgba(91, 164, 230, 0.18); }
+
+  /* ===== Section break preview note ===== */
+  .preview-note {
+    background: var(--bg-soft);
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-mute);
+  }
+  .preview-note strong { color: var(--text-sub); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 960px) {
+    .hero { padding: 140px 20px 80px; }
+    .hero-inner {
+      grid-template-columns: 1fr;
+      gap: 60px;
+    }
+    h1.hero-title { font-size: 36px; }
+    .hero-visual { max-width: 360px; margin: 0 auto; }
+    .nav { display: none; }
+    .hero-meta { flex-wrap: wrap; gap: 18px; }
+    .hero-meta .divider { display: none; }
+  }
+  @media (max-width: 480px) {
+    h1.hero-title { font-size: 30px; }
+    .btn-primary.lg, .btn-ghost { width: 100%; }
+    .hero-ctas { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <svg viewBox="0 0 48 48" width="32" height="32" aria-hidden="true">
+        <path d="M24 6 C12 6 4 14 4 24 C4 31 8 36 14 39 L10 44 L18 41 C20 41.5 22 42 24 42 C36 42 44 34 44 24 C44 14 36 6 24 6 Z" fill="#2F5B8C"/>
+        <circle cx="20" cy="22" r="3" fill="#FF8A00"/>
+        <circle cx="28" cy="22" r="3" fill="#FF8A00"/>
+        <circle cx="20" cy="30" r="3" fill="#FF8A00"/>
+        <circle cx="28" cy="30" r="3" fill="#FF8A00"/>
+      </svg>
+      <span>Oz Digital</span>
+    </a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a class="nav-link" href="#works">実績</a>
+      <a class="nav-link" href="#services">サービス</a>
+      <a class="nav-link" href="#profile">プロフィール</a>
+      <a class="nav-link" href="#contact">Contact</a>
+      <a class="btn btn-primary" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow"><span class="dot"></span>Freelance Web Director</span>
+      <h1 class="hero-title">
+        企業のWeb案件を、<br/>
+        <span class="accent-bar">ディレクション一本</span>で。<br/>
+        制作会社・代理店の<br/>外部パートナーとして。
+      </h1>
+      <p class="hero-sub">
+        100ページ規模のコーポレートサイトから、月10本ペースの量産LPまで。<br/>
+        制作会社・代理店様の案件を、外部パートナーとしてお手伝いします。
+      </p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary lg" href="#contact">
+          Contact
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#works">
+          実績を見る
+          <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <span class="num">100<span style="font-size:18px;">+</span></span>
+          <span class="label">SITES DIRECTED</span>
+        </div>
+        <span class="divider"></span>
+        <div class="hero-meta-item">
+          <span class="num">6<span style="font-size:18px;">yrs</span></span>
+          <span class="label">CAREER</span>
+        </div>
+        <span class="divider"></span>
+        <div class="hero-meta-item">
+          <span class="num">10<span style="font-size:18px;">/mo</span></span>
+          <span class="label">LP THROUGHPUT</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <span class="industries-label">Industries</span>
+
+      <!-- Card 1: Education -->
+      <div class="icon-card card-1">
+        <div class="icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 10 L12 4 L21 10"/>
+            <path d="M5 10 V20 H19 V10"/>
+            <line x1="9" y1="20" x2="9" y2="14"/>
+            <line x1="15" y1="20" x2="15" y2="14"/>
+          </svg>
+        </div>
+        <div>
+          <div class="industry-tag">01 / Education</div>
+          <div class="industry-name">教育法人</div>
+        </div>
+      </div>
+
+      <!-- Card 2: Payment -->
+      <div class="icon-card card-2">
+        <div class="icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="6" width="20" height="14" rx="2"/>
+            <line x1="2" y1="11" x2="22" y2="11"/>
+            <line x1="6" y1="16" x2="10" y2="16"/>
+          </svg>
+        </div>
+        <div>
+          <div class="industry-tag">02 / Payment</div>
+          <div class="industry-name">大手決済サービス</div>
+        </div>
+      </div>
+
+      <!-- Card 3: Electronics -->
+      <div class="icon-card card-3">
+        <div class="icon-wrap">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="4" width="16" height="16" rx="2"/>
+            <line x1="9" y1="2" x2="9" y2="4"/>
+            <line x1="15" y1="2" x2="15" y2="4"/>
+            <line x1="9" y1="20" x2="9" y2="22"/>
+            <line x1="15" y1="20" x2="15" y2="22"/>
+            <line x1="2" y1="9" x2="4" y2="9"/>
+            <line x1="2" y1="15" x2="4" y2="15"/>
+            <line x1="20" y1="9" x2="22" y2="9"/>
+            <line x1="20" y1="15" x2="22" y2="15"/>
+            <rect x="9" y="9" width="6" height="6"/>
+          </svg>
+        </div>
+        <div>
+          <div class="industry-tag">03 / Electronics</div>
+          <div class="industry-name">大手家電メーカー</div>
+        </div>
+      </div>
+
+      <span class="float-dot d1"></span>
+      <span class="float-dot d2"></span>
+    </div>
+  </div>
+</section>
+
+<div class="preview-note">
+  <strong>※ プレビュー</strong> — Hero + Header のみ（v2方針の方向性確認用）。OKなら全10セクション展開します。
+</div>
+
+<script>
+  // Header shadow on scroll
+  const header = document.getElementById('header');
+  const onScroll = () => {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+</body>
+</html>
