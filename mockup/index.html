@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oz Digital — 制作会社・代理店様の外部ディレクターパートナー</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --navy: #0F172A;
+    --navy-soft: #1E293B;
+    --gold: #F59E0B;
+    --gold-deep: #D97706;
+    --bg: #F8FAFC;
+    --white: #FFFFFF;
+    --text-main: #1E293B;
+    --text-sub: #64748B;
+    --text-mute: #94A3B8;
+    --border: #E2E8F0;
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+    --shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.10);
+    --radius: 20px;
+    --radius-sm: 12px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text-main);
+    background: var(--white);
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "palt";
+  }
+  a { color: inherit; text-decoration: none; }
+  img, svg { display: block; max-width: 100%; }
+  .en { font-family: 'Inter', sans-serif; }
+
+  /* ===== Layout ===== */
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-inline: 40px;
+  }
+  section { padding-block: 140px; }
+  .bg-soft { background: var(--bg); }
+
+  .section-head {
+    text-align: center;
+    margin-bottom: 64px;
+  }
+  .section-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gold);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--navy);
+    letter-spacing: 0.02em;
+    line-height: 1.5;
+  }
+  .section-title::after {
+    content: '';
+    display: block;
+    width: 40px; height: 3px;
+    background: var(--gold);
+    margin: 18px auto 0;
+    border-radius: 2px;
+  }
+
+  /* ===== Buttons ===== */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 700;
+    border-radius: 10px;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease, color .15s ease;
+    cursor: pointer;
+    border: none;
+    white-space: nowrap;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--white);
+    padding: 16px 32px;
+    font-size: 15px;
+    box-shadow: 0 6px 16px rgba(245, 158, 11, 0.28);
+  }
+  .btn-primary:hover {
+    background: var(--gold-deep);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 22px rgba(245, 158, 11, 0.36);
+  }
+  .btn-primary.sm { padding: 12px 22px; font-size: 14px; }
+  .btn-outline {
+    background: var(--white);
+    color: var(--navy);
+    padding: 16px 32px;
+    font-size: 15px;
+    border: 1.5px solid var(--border);
+  }
+  .btn-outline:hover {
+    border-color: var(--navy);
+    transform: translateY(-2px);
+  }
+  .btn .arrow { transition: transform .2s ease; }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* ===== Header ===== */
+  .header {
+    position: fixed; top: 0; left: 0; right: 0;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(10px);
+    -webkit-backdrop-filter: saturate(180%) blur(10px);
+    height: 88px;
+    z-index: 100;
+    transition: box-shadow .25s ease, border-color .25s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .header.scrolled {
+    box-shadow: 0 2px 16px rgba(15, 23, 42, 0.05);
+    border-bottom-color: var(--border);
+  }
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 100%;
+    padding-inline: 40px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 14px;
+  }
+  .logo-mark {
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 22px;
+    color: var(--navy);
+    letter-spacing: -0.01em;
+  }
+  .logo-tag {
+    font-size: 12px;
+    color: var(--text-sub);
+    padding-left: 14px;
+    border-left: 1px solid var(--border);
+  }
+  .nav { display: flex; align-items: center; gap: 36px; }
+  .nav a.nav-link {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--navy);
+    transition: color .15s ease;
+  }
+  .nav a.nav-link:hover { color: var(--gold); }
+  .hamburger {
+    display: none;
+    background: none; border: none; cursor: pointer;
+    width: 32px; height: 32px;
+    flex-direction: column; justify-content: center; gap: 5px;
+    padding: 0;
+  }
+  .hamburger span {
+    display: block; width: 24px; height: 2px;
+    background: var(--navy);
+    transition: transform .2s, opacity .2s;
+  }
+
+  /* ===== Hero ===== */
+  .hero {
+    padding-block: 200px 140px;
+    background:
+      radial-gradient(ellipse 50% 60% at 90% 20%, rgba(245, 158, 11, 0.06), transparent 60%),
+      linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 45% 55%;
+    gap: 48px;
+    align-items: center;
+  }
+  .hero-copy h1 {
+    font-size: 56px;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    margin-bottom: 28px;
+  }
+  .hero-copy h1 .line { display: block; }
+  .hero-copy p.lead {
+    font-size: 17px;
+    color: var(--text-sub);
+    line-height: 1.95;
+    margin-bottom: 44px;
+    max-width: 480px;
+  }
+  .hero-ctas { display: flex; gap: 16px; flex-wrap: wrap; }
+
+  /* Hero visual: laptop + dark feature card */
+  .hero-visual {
+    position: relative;
+    aspect-ratio: 1 / 0.92;
+  }
+  .laptop {
+    position: absolute;
+    inset: 0 30% 0 0;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #E2E8F0, #CBD5E1);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .laptop-illust {
+    width: 100%; height: 100%;
+    position: relative;
+    background:
+      radial-gradient(ellipse 80% 60% at 30% 30%, #F1F5F9 0%, #CBD5E1 70%, #94A3B8 100%);
+  }
+  .laptop-illust::before {
+    content: '';
+    position: absolute;
+    inset: 22% 12% 28% 12%;
+    background: var(--navy);
+    border-radius: 6px;
+    box-shadow: inset 0 0 0 6px #1E293B, 0 8px 20px rgba(15,23,42,0.25);
+  }
+  .laptop-illust::after {
+    content: '';
+    position: absolute;
+    left: 14%; right: 14%; bottom: 14%;
+    height: 6px;
+    background: #475569;
+    border-radius: 0 0 8px 8px;
+  }
+  .laptop-screen {
+    position: absolute;
+    inset: 25% 15% 31% 15%;
+    background:
+      linear-gradient(180deg, #1E293B 0%, #0F172A 100%);
+    border-radius: 4px;
+    padding: 8% 6%;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .laptop-screen .row {
+    height: 6px; background: rgba(255,255,255,0.15); border-radius: 2px;
+  }
+  .laptop-screen .row.short { width: 50%; }
+  .laptop-screen .row.gold { background: var(--gold); width: 35%; }
+  .laptop-screen .row.med { width: 75%; }
+
+  .feature-card {
+    position: absolute;
+    top: 8%; right: 0;
+    width: 52%;
+    background: var(--navy);
+    color: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    box-shadow: var(--shadow-lg);
+  }
+  .feature-card .feat {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .feature-card .feat:last-child { border-bottom: none; }
+  .feature-card .feat:first-child { padding-top: 0; }
+  .feature-card .feat:last-child { padding-bottom: 0; }
+  .feature-card .ic {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(245, 158, 11, 0.16);
+    color: var(--gold);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .feature-card .ic svg { width: 18px; height: 18px; }
+  .feature-card .t-title {
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+    margin-bottom: 2px;
+  }
+  .feature-card .t-sub {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.5;
+  }
+
+  /* ===== Problems ===== */
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .problem-card, .value-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 36px 28px;
+    transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+  }
+  .problem-card:hover, .value-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+    border-color: transparent;
+  }
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.04);
+    color: var(--navy);
+    display: grid; place-items: center;
+    margin-bottom: 22px;
+  }
+  .card-icon svg { width: 24px; height: 24px; }
+  .card-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.6;
+    margin-bottom: 10px;
+  }
+  .card-desc {
+    font-size: 14px;
+    color: var(--text-sub);
+    line-height: 1.85;
+  }
+
+  /* Value cards (accent style) */
+  .value-card .card-icon {
+    background: var(--navy);
+    color: var(--gold);
+  }
+
+  /* ===== Service ===== */
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .service-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 48px 44px;
+    position: relative;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-lg);
+  }
+  .service-label {
+    display: inline-block;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--gold);
+    background: rgba(245, 158, 11, 0.10);
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 18px;
+  }
+  .service-card h3 {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.5;
+    margin-bottom: 14px;
+  }
+  .service-card .desc {
+    color: var(--text-sub);
+    font-size: 14px;
+    margin-bottom: 28px;
+    line-height: 1.9;
+  }
+  .service-list {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  .service-list li {
+    position: relative;
+    padding-left: 28px;
+    padding-block: 8px;
+    font-size: 14px;
+    color: var(--text-main);
+    line-height: 1.7;
+  }
+  .service-list li::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 16px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: rgba(245, 158, 11, 0.15);
+  }
+  .service-list li::after {
+    content: '';
+    position: absolute;
+    left: 5px; top: 21px;
+    width: 5px; height: 8px;
+    border-right: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+    transform: rotate(45deg);
+  }
+  .price-block {
+    background: var(--bg);
+    border-radius: var(--radius-sm);
+    padding: 22px 24px;
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 28px;
+    gap: 16px;
+  }
+  .price-label {
+    font-size: 12px;
+    color: var(--text-sub);
+    margin-bottom: 4px;
+    letter-spacing: 0.04em;
+  }
+  .price-value {
+    font-family: 'Inter', sans-serif;
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.1;
+  }
+  .price-value .tax { font-size: 12px; color: var(--text-mute); font-weight: 500; margin-left: 6px; }
+  .price-note {
+    font-size: 13px;
+    color: var(--text-sub);
+    text-align: right;
+  }
+
+  /* ===== Works ===== */
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .work-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  .work-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+  }
+  .work-thumb {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+  }
+  .work-thumb .gradient {
+    width: 100%; height: 100%;
+    display: grid; place-items: center;
+    color: var(--white);
+  }
+  .work-thumb .gradient.g1 { background: linear-gradient(135deg, #1E40AF, #3B82F6); }
+  .work-thumb .gradient.g2 { background: linear-gradient(135deg, #0F172A, #475569); }
+  .work-thumb .gradient.g3 { background: linear-gradient(135deg, #065F46, #10B981); }
+  .work-thumb .gradient.g4 { background: linear-gradient(135deg, #92400E, #F59E0B); }
+  .work-thumb .gradient svg { width: 56px; height: 56px; opacity: 0.85; }
+  .work-tag {
+    position: absolute;
+    top: 14px; left: 14px;
+    background: var(--white);
+    color: var(--navy);
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 999px;
+    letter-spacing: 0.04em;
+  }
+  .work-body { padding: 22px 22px 24px; }
+  .work-body h4 {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--navy);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+  .work-body .meta {
+    font-size: 13px;
+    color: var(--text-sub);
+    line-height: 1.8;
+    margin-bottom: 14px;
+  }
+  .work-body .row {
+    display: flex; gap: 14px;
+    font-size: 12px;
+    color: var(--text-mute);
+    border-top: 1px solid var(--border);
+    padding-top: 12px;
+  }
+  .work-body .row span b { color: var(--navy); font-weight: 700; margin-right: 6px; }
+  .works-more {
+    text-align: center;
+    margin-top: 48px;
+  }
+  .link-arrow {
+    display: inline-flex; gap: 8px; align-items: center;
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 14px;
+    border-bottom: 1px solid var(--navy);
+    padding-bottom: 4px;
+  }
+
+  /* ===== Profile ===== */
+  .profile-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+  .profile-photo {
+    aspect-ratio: 1 / 1.1;
+    border-radius: var(--radius);
+    background: linear-gradient(135deg, #1E293B, #475569);
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+  .profile-photo::before {
+    content: '小澤 祐介';
+    position: absolute;
+    bottom: 16px; left: 16px;
+    color: rgba(255,255,255,0.7);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+  .profile-photo svg.silhouette {
+    position: absolute;
+    bottom: 0; left: 50%;
+    transform: translateX(-50%);
+    width: 70%;
+    color: rgba(255,255,255,0.15);
+  }
+  .profile-body h3 {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 20px;
+    line-height: 1.5;
+  }
+  .profile-body p.bio {
+    font-size: 15px;
+    color: var(--text-main);
+    line-height: 2;
+    margin-bottom: 28px;
+  }
+  .badges {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-bottom: 28px;
+  }
+  .badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 16px;
+    background: var(--bg);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--navy);
+    font-weight: 500;
+  }
+  .badge .ic {
+    width: 16px; height: 16px;
+    color: var(--gold);
+  }
+
+  /* ===== Final CTA ===== */
+  .cta {
+    background:
+      radial-gradient(ellipse 60% 70% at 50% 0%, rgba(245, 158, 11, 0.08), transparent 60%),
+      var(--bg);
+  }
+  .cta-inner {
+    text-align: center;
+  }
+  .cta h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 20px;
+  }
+  .cta p.lead {
+    font-size: 16px;
+    color: var(--text-sub);
+    margin-bottom: 44px;
+    line-height: 1.95;
+  }
+  .cta-ctas { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .cta-email {
+    background: var(--white);
+    border: 1px solid var(--border);
+    color: var(--navy);
+  }
+  .cta-email:hover { border-color: var(--navy); }
+
+  /* ===== Footer ===== */
+  .footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.7);
+    padding-block: 64px 32px;
+  }
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 48px;
+  }
+  .footer .logo-mark { color: var(--white); }
+  .footer .logo-tag { color: rgba(255,255,255,0.5); border-left-color: rgba(255,255,255,0.15); }
+  .footer-about p { font-size: 13px; margin-top: 16px; line-height: 1.85; }
+  .footer h5 {
+    font-family: 'Inter', sans-serif;
+    font-size: 12px; font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--white);
+    margin-bottom: 18px;
+    text-transform: uppercase;
+  }
+  .footer ul { list-style: none; }
+  .footer ul li { padding-block: 6px; font-size: 13px; }
+  .footer ul li a { transition: color .15s; }
+  .footer ul li a:hover { color: var(--gold); }
+  .copyright {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 24px;
+    font-size: 12px;
+    font-family: 'Inter', sans-serif;
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+  }
+
+  /* Fixed mobile CTA */
+  .sp-cta {
+    display: none;
+    position: fixed;
+    bottom: 16px; right: 16px; left: 16px;
+    z-index: 90;
+  }
+  .sp-cta .btn { width: 100%; box-shadow: 0 8px 24px rgba(245, 158, 11, 0.4); }
+
+  /* ===== Responsive ===== */
+  @media (max-width: 900px) {
+    section { padding-block: 80px; }
+    .container, .header-inner { padding-inline: 20px; }
+    .nav { display: none; }
+    .hamburger { display: flex; }
+    .header { height: 64px; }
+    .hero { padding-block: 120px 60px; }
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-copy h1 { font-size: 36px; }
+    .hero-copy p.lead { font-size: 15px; }
+    .hero-visual { max-width: 360px; margin: 0 auto; }
+    .section-title { font-size: 28px; }
+    .grid-4 { grid-template-columns: 1fr; gap: 16px; }
+    .service-grid { grid-template-columns: 1fr; gap: 20px; }
+    .service-card { padding: 32px 24px; }
+    .works-grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      margin: 0 -20px;
+      padding: 0 20px 12px;
+      gap: 16px;
+    }
+    .work-card {
+      flex: 0 0 78%;
+      scroll-snap-align: start;
+    }
+    .profile-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .profile-photo { max-width: 260px; margin: 0 auto; }
+    .profile-body { text-align: left; }
+    .profile-body h3 { font-size: 20px; }
+    .cta h2 { font-size: 26px; }
+    .cta-ctas { flex-direction: column; }
+    .cta-ctas .btn { width: 100%; }
+    .footer-inner {
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+    }
+    .footer-about { grid-column: 1 / -1; }
+    .sp-cta { display: block; }
+    .hero-ctas .btn { flex: 1; min-width: 0; }
+  }
+  @media (max-width: 480px) {
+    .hero-copy h1 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ===== Header ===== -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <span class="logo-mark">Oz Digital</span>
+      <span class="logo-tag">外部ディレクターパートナー</span>
+    </a>
+    <nav class="nav" aria-label="メインナビゲーション">
+      <a class="nav-link" href="#service">サービス</a>
+      <a class="nav-link" href="#works">実績</a>
+      <a class="nav-link" href="#profile">プロフィール</a>
+      <a class="nav-link" href="#flow">ご依頼の流れ</a>
+      <a class="btn btn-primary sm" href="#contact">お問い合わせ</a>
+    </nav>
+    <button class="hamburger" aria-label="メニュー">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <h1>
+          <span class="line">制作会社・代理店様の</span>
+          <span class="line">外部ディレクター<wbr>パートナー</span>
+        </h1>
+        <p class="lead">継続契約からスポット案件まで、<br/>貴社のチームの一員として、成果にコミットします。</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#contact">
+            お問い合わせ
+            <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+          <a class="btn btn-outline" href="#works">
+            実績を見る
+            <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="laptop">
+          <div class="laptop-illust">
+            <div class="laptop-screen">
+              <div class="row gold"></div>
+              <div class="row med"></div>
+              <div class="row"></div>
+              <div class="row short"></div>
+              <div class="row med"></div>
+              <div class="row short"></div>
+              <div class="row"></div>
+            </div>
+          </div>
+        </div>
+        <div class="feature-card">
+          <div class="feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div>
+              <div class="t-title">制作会社案件中心</div>
+              <div class="t-sub">エンド営業は行いません</div>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <div>
+              <div class="t-title">上流〜下流まで対応</div>
+              <div class="t-sub">要件定義〜運用まで一気通貫</div>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/><line x1="20" y1="9" x2="22" y2="9"/><line x1="20" y1="14" x2="22" y2="14"/><line x1="2" y1="9" x2="4" y2="9"/><line x1="2" y1="14" x2="4" y2="14"/></svg>
+            </div>
+            <div>
+              <div class="t-title">AI活用で工数を圧縮</div>
+              <div class="t-sub">高品質をスピーディに提供</div>
+            </div>
+          </div>
+          <div class="feat">
+            <div class="ic">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            </div>
+            <div>
+              <div class="t-title">柔軟なコミュニケーション</div>
+              <div class="t-sub">Slack / Chatwork / Backlog 対応</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Problems ===== -->
+<section class="bg-soft" id="problems">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Problems</div>
+      <h2 class="section-title">制作会社様が抱えるよくある課題</h2>
+    </div>
+    <div class="grid-4">
+      <div class="problem-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        </div>
+        <h3 class="card-title">ディレクターが足りない</h3>
+        <p class="card-desc">案件が重なり、ディレクターのリソースが不足している。</p>
+      </div>
+      <div class="problem-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <h3 class="card-title">PMの手が回らない</h3>
+        <p class="card-desc">見積もり〜進行管理まで すべてを一人で抱えている。</p>
+      </div>
+      <div class="problem-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <h3 class="card-title">急ぎの案件で困っている</h3>
+        <p class="card-desc">短納期の案件が入り、対応できる人材がいない。</p>
+      </div>
+      <div class="problem-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        </div>
+        <h3 class="card-title">信頼できる外部パートナーが見つからない</h3>
+        <p class="card-desc">スキル・コミュニケーション・スタンスに不安がある。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Value ===== -->
+<section id="value">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Value</div>
+      <h2 class="section-title">Oz Digitalが提供する価値</h2>
+    </div>
+    <div class="grid-4">
+      <div class="value-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="card-title">制作会社の外部ディレクターとして動く</h3>
+        <p class="card-desc">貴社のチームの一員として、プロジェクトの成功に向けて伴走します。</p>
+      </div>
+      <div class="value-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18.36 6.64a9 9 0 1 1-12.73 0"/><line x1="12" y1="2" x2="12" y2="12"/></svg>
+        </div>
+        <h3 class="card-title">エンドクライアントは取りに行かない</h3>
+        <p class="card-desc">制作会社様のビジネスを尊重し、エンド営業・直接取引は行いません。</p>
+      </div>
+      <div class="value-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 class="card-title">上流〜下流まで対応可能</h3>
+        <p class="card-desc">要件定義・設計から実装ディレクション、公開後運用まで一気通貫で対応します。</p>
+      </div>
+      <div class="value-card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><line x1="9" y1="2" x2="9" y2="4"/><line x1="15" y1="2" x2="15" y2="4"/><line x1="9" y1="20" x2="9" y2="22"/><line x1="15" y1="20" x2="15" y2="22"/></svg>
+        </div>
+        <h3 class="card-title">AI活用で工数を圧縮</h3>
+        <p class="card-desc">AIツールを積極的に活用し、品質を落とさずスピーディーに推進します。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Service ===== -->
+<section class="bg-soft" id="service">
+  <div class="section-head">
+    <div class="section-eyebrow">Service</div>
+    <h2 class="section-title">サービスメニュー</h2>
+  </div>
+  <div class="container">
+    <div class="service-grid">
+      <!-- A: 継続パートナー契約 -->
+      <article class="service-card">
+        <span class="service-label">PLAN A</span>
+        <h3>継続パートナー契約（月額）</h3>
+        <p class="desc">月単位で中長期的に伴走し、安定したリソースとしてご活用いただけます。</p>
+        <ul class="service-list">
+          <li>月60〜80時間を想定</li>
+          <li>月次での稼働時間調整も可能</li>
+          <li>定例MTG・レポート提出</li>
+          <li>具体的な改善提案・体制構築も支援</li>
+        </ul>
+        <div class="price-block">
+          <div>
+            <div class="price-label">月額レンジ目安</div>
+            <div class="price-value">40〜60万円<span class="tax">（税抜）</span></div>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="#contact">相談する
+          <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+
+      <!-- B: スポット -->
+      <article class="service-card">
+        <span class="service-label">PLAN B</span>
+        <h3>プロジェクト単位（スポット）</h3>
+        <p class="desc">案件ごとの見積もりで、必要なタイミングだけご依頼いただけます。</p>
+        <ul class="service-list">
+          <li>要件定義〜実装ディレクションまで対応</li>
+          <li>短納期案件のご相談も可能</li>
+          <li>ボリュームに応じて柔軟にお見積り</li>
+        </ul>
+        <div class="price-block">
+          <div>
+            <div class="price-label">お見積り</div>
+            <div class="price-value">個別対応</div>
+          </div>
+          <div class="price-note">いたします</div>
+        </div>
+        <a class="btn btn-primary" href="#contact">見積もり相談
+          <svg class="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Works ===== -->
+<section id="works">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Works</div>
+      <h2 class="section-title">実績紹介</h2>
+    </div>
+    <div class="works-grid">
+      <article class="work-card">
+        <div class="work-thumb">
+          <span class="work-tag">継続パートナー</span>
+          <div class="gradient g1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </div>
+        </div>
+        <div class="work-body">
+          <h4>大手ECサイト リニューアル支援</h4>
+          <p class="meta">要件定義から実装ディレクション、リリース後の改善提案まで伴走。売上向上に貢献。</p>
+          <div class="row">
+            <span><b>期間</b>18ヶ月〜継続中</span>
+          </div>
+          <div class="row" style="border-top:none; padding-top:6px;">
+            <span><b>体制</b>PM / デザイナー / エンジニア 8名</span>
+          </div>
+        </div>
+      </article>
+      <article class="work-card">
+        <div class="work-thumb">
+          <span class="work-tag">スポット案件</span>
+          <div class="gradient g2">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M3 7h18M5 21V7M19 21V7M5 3h14l1 4H4z"/><path d="M9 11h6M9 15h6"/></svg>
+          </div>
+        </div>
+        <div class="work-body">
+          <h4>コーポレートサイト制作</h4>
+          <p class="meta">短納期（約1.5ヶ月）での新規サイト制作。情報設計・制作管理・品質管理を担当。</p>
+          <div class="row">
+            <span><b>期間</b>1.5ヶ月</span>
+          </div>
+          <div class="row" style="border-top:none; padding-top:6px;">
+            <span><b>体制</b>デザイナー / エンジニア 4名</span>
+          </div>
+        </div>
+      </article>
+      <article class="work-card">
+        <div class="work-thumb">
+          <span class="work-tag">継続パートナー</span>
+          <div class="gradient g3">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+        </div>
+        <div class="work-body">
+          <h4>SaaSプロダクトの改善運用支援</h4>
+          <p class="meta">UI/UX改善や運用体制の構築を支援。KPI改善に貢献。</p>
+          <div class="row">
+            <span><b>期間</b>12ヶ月〜継続中</span>
+          </div>
+          <div class="row" style="border-top:none; padding-top:6px;">
+            <span><b>体制</b>PM / デザイナー / エンジニア 6名</span>
+          </div>
+        </div>
+      </article>
+      <article class="work-card">
+        <div class="work-thumb">
+          <span class="work-tag">スポット案件</span>
+          <div class="gradient g4">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+        </div>
+        <div class="work-body">
+          <h4>海外向けサービス LP制作</h4>
+          <p class="meta">多言語LPを短納期で制作。応募導線の改善にも貢献。</p>
+          <div class="row">
+            <span><b>期間</b>3週間</span>
+          </div>
+          <div class="row" style="border-top:none; padding-top:6px;">
+            <span><b>体制</b>デザイナー / エンジニア 3名</span>
+          </div>
+        </div>
+      </article>
+    </div>
+    <div class="works-more">
+      <a class="link-arrow" href="#">他の実績を見る
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Profile ===== -->
+<section class="bg-soft" id="profile">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Profile</div>
+      <h2 class="section-title">プロフィール</h2>
+    </div>
+    <div class="profile-grid">
+      <div class="profile-photo" aria-hidden="true">
+        <svg class="silhouette" viewBox="0 0 100 120" fill="currentColor">
+          <circle cx="50" cy="38" r="22"/>
+          <path d="M10 120 C 10 80, 30 70, 50 70 C 70 70, 90 80, 90 120 Z"/>
+        </svg>
+      </div>
+      <div class="profile-body">
+        <h3>Webディレクター / 実装もできるディレクター</h3>
+        <p class="bio">
+          留学カウンセラーとして6年間（JAOS資格保有・海外在住経験あり）活動した後、Web制作会社にてディレクション・実装を経験。<br/>
+          その後独立し、現在は制作会社・代理店様の外部ディレクターパートナーとして4年間活動しています。
+        </p>
+        <div class="badges">
+          <span class="badge">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            留学カウンセラー 6年<small style="color:var(--text-mute);margin-left:6px;">（JAOS資格・海外在住）</small>
+          </span>
+          <span class="badge">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+            Web制作会社 経験
+          </span>
+          <span class="badge">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            独立して 4年
+          </span>
+          <span class="badge">
+            <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/></svg>
+            AI活用に積極的
+          </span>
+        </div>
+        <a class="link-arrow" href="#">詳しく見る
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Final CTA ===== -->
+<section class="cta" id="contact">
+  <div class="container">
+    <div class="cta-inner">
+      <h2>まずはお気軽にご相談ください</h2>
+      <p class="lead">案件のご相談・お見積り、パートナー契約のご相談など、<br/>お気軽にお問い合わせください。</p>
+      <div class="cta-ctas">
+        <a class="btn btn-primary" href="#" style="padding:18px 36px; font-size:16px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          お問い合わせフォーム
+        </a>
+        <a class="btn btn-outline cta-email" href="mailto:info@oz-digital.com" style="padding:18px 36px; font-size:16px;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          メールで直接連絡する<br style="display:none;"/>
+          <span style="font-family:'Inter',sans-serif; font-weight:500; color:var(--text-sub); font-size:13px; margin-left:6px;">info@oz-digital.com</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Footer ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-about">
+        <div class="logo">
+          <span class="logo-mark">Oz Digital</span>
+          <span class="logo-tag">外部ディレクターパートナー</span>
+        </div>
+        <p>制作会社・代理店様の外部ディレクターパートナーとして、貴社チームの一員のように案件を推進します。</p>
+      </div>
+      <div>
+        <h5>Service</h5>
+        <ul>
+          <li><a href="#service">継続パートナー契約</a></li>
+          <li><a href="#service">プロジェクト単位</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>About</h5>
+        <ul>
+          <li><a href="#works">実績</a></li>
+          <li><a href="#profile">プロフィール</a></li>
+          <li><a href="#flow">ご依頼の流れ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Contact</h5>
+        <ul>
+          <li><a href="mailto:info@oz-digital.com">info@oz-digital.com</a></li>
+          <li>千葉県船橋市</li>
+        </ul>
+      </div>
+    </div>
+    <div class="copyright">© 2026 Oz Digital. All rights reserved.</div>
+  </div>
+</footer>
+
+<!-- ===== Fixed mobile CTA ===== -->
+<div class="sp-cta">
+  <a class="btn btn-primary" href="#contact">お問い合わせ</a>
+</div>
+
+<script>
+  // Header shadow on scroll
+  const header = document.getElementById('header');
+  const onScroll = () => {
+    if (window.scrollY > 8) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+</body>
+</html>
